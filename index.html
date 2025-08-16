@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Janmashtami</title>
+    <!-- Social Media Meta Tags for better sharing -->
+    <meta property="og:title" content="A Special Janmashtami Greeting For You!">
+    <meta property="og:description" content="Celebrating the birth of Lord Krishna. Click to see the special card!">
+    <meta property="og:image" content="krishna.gif"> <!-- OG image for sharing preview -->
+
+    <style>
+        /* Importing stylish Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&family=Great+Vibes&display=swap');
+
+        body {
+            margin: 0; padding: 0; font-family: 'Poppins', sans-serif;
+            background: linear-gradient(45deg, #0b0f24, #2a3a8a, #7a5a9e);
+            background-attachment: fixed;
+            color: #fff; text-align: center; overflow-x: hidden;
+        }
+        .container { max-width: 800px; margin: 0 auto; padding: 20px; position: relative; z-index: 2; }
+        
+        .ad-container { width: 100%; display: flex; justify-content: center; align-items: center; margin: 15px 0; z-index: 10; position: relative; }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 3.5rem; color: #FFD700; text-shadow: 2px 2px 6px rgba(0,0,0,0.3); margin-bottom: 0; }
+        p.subheading { font-size: 1.2rem; color: #f0e68c; margin-top: 0; margin-bottom: 20px; }
+        
+        #recipient-message {
+            display: none; background-color: rgba(0, 0, 0, 0.4); padding: 15px;
+            border-radius: 15px; margin: 0 auto 20px auto; max-width: 90%;
+            font-size: 1.3rem; color: #FFD700; font-weight: 600;
+        }
+        #recipient-message .sender-name { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: #ffef99; }
+
+        /* --- Final Swing Structure with GIF --- */
+        .swing-animation-container {
+            position: relative;
+            width: 300px;
+            height: 400px; /* Increased height for better view */
+            margin: 20px auto;
+            cursor: grab;
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* This is the part that will rotate */
+        #swing-itself {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform-origin: top center; /* The pivot point for swinging */
+            transition: transform 0.8s ease-out; /* For smooth stopping */
+        }
+
+        .swing-rope {
+            position: absolute;
+            top: 0;
+            width: 8px;
+            height: 150px; /* Length of the rope */
+            background: linear-gradient(to bottom, #8B4513, #CD853F); /* SaddleBrown to Peru */
+            border-radius: 4px;
+        }
+        .swing-rope.left { left: 60px; } /* Position ropes */
+        .swing-rope.right { right: 60px; }
+        
+        /* The GIF image is now inside the swinging part */
+        #swinging-image {
+            position: absolute;
+            top: 140px; /* Position image below the ropes */
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px; /* Control image size */
+            border: 5px solid #DAA520;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        #instruction-text { color: #FFD700; font-size: 1rem; margin-top: -15px; text-shadow: 1px 1px 2px rgba(0,0,0,0.5); }
+        
+        /* --- Separate Image Styling --- */
+        .image-container {
+            margin-top: 30px; /* Space between swing and image */
+        }
+        .static-image {
+            max-width: 300px;
+            width: 80%;
+            border: 5px solid #DAA520;
+            border-radius: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        /* --- End of Image Styling --- */
+
+        .btn {
+            background-color: #DAA520; color: #333; border: none; padding: 12px 25px;
+            font-size: 1rem; font-family: 'Poppins', sans-serif; font-weight: 600;
+            border-radius: 25px; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); margin: 5px; text-decoration: none; display: inline-block;
+        }
+        .btn:hover { background-color: #B8860B; transform: translateY(-2px); }
+        
+        #card-generator {
+            background-color: rgba(0, 0, 0, 0.3); padding: 20px;
+            border-radius: 15px; margin-top: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        #card-generator input { padding: 10px; font-size: 1rem; border-radius: 10px; border: 1px solid #ddd; width: 70%; max-width: 300px; margin-bottom: 10px; }
+        
+        footer { margin-top: 15px; font-size: 1.2rem; color: #f0e68c; min-height: 50px; }
+        
+        .user-generated-name {
+            font-family: 'Great Vibes', cursive; font-size: 3rem; color: #FFD700;
+            display: block; margin-top: -5px; text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        #share-buttons { display: none; justify-content: center; align-items: center; gap: 15px; margin-top: 15px; padding-bottom: 20px; }
+        .share-btn.whatsapp { background-color: #25D366; color: white; }
+        .share-btn.facebook { background-color: #1877F2; color: white; }
+        
+        canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+
+    <canvas id="effects-canvas"></canvas>
+
+    <!-- === HEADER AD === -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'eea0527b00145bc4afea3945450cde47',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/eea0527b00145bc4afea3945450cde47/invoke.js"></script>
+    </div>
+    
+    <div class="container">
+        <div id="recipient-message"></div>
+        <h1>श्री कृष्ण जन्माष्टमी</h1>
+        <p class="subheading">की हार्दिक शुभकामनाएं</p>
+        
+        <div class="music-player">
+            <audio id="krishna-music" src="krishna.mp3" loop></audio>
+            <button class="btn" id="music-toggle-btn" onclick="toggleMusic()">🎵</button>
+        </div>
+        
+        <!-- Interactive Swing with GIF -->
+        <div class="swing-animation-container" id="swing-container">
+            <div id="swing-itself">
+                <div class="swing-rope left"></div>
+                <div class="swing-rope right"></div>
+                <img src="krishna.gif" alt="Laddu Gopal on Swing" id="swinging-image">
+            </div>
+        </div>
+        <p id="instruction-text">झूला झुलाने के लिए क्लिक करें और उंगली घुमाएं</p>
+
+        <!-- Separate, Static Image Display -->
+        <div class="image-container">
+            <img src="krishna1.gif" alt="Sri Krishna" class="static-image">
+        </div>
+
+        <!-- Card Generator -->
+        <div id="card-creator-section">
+            <div id="card-generator">
+                <p><strong>अपना व्यक्तिगत शुभकामना कार्ड बनाएं!</strong></p>
+                <input type="text" id="user-name" placeholder="यहाँ अपना नाम दर्ज करें"> <br>
+                <button class="btn" onclick="generateCard()">कार्ड बनाएं</button>
+            </div>
+        </div>
+
+        <footer id="card-footer"></footer>
+        <div id="share-buttons">
+            <a href="javascript:void(0);" id="whatsapp-share" class="btn share-btn whatsapp">WhatsApp पर भेजें</a>
+            <a href="javascript:void(0);" id="facebook-share" class="btn share-btn facebook">Facebook पर भेजें</a>
+        </div>
+    </div>
+    
+    <!-- === FOOTER AD === -->
+    <div class="ad-container">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'eea0527b00145bc4afea3945450cde47',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/eea0527b00145bc4afea3945450cde47/invoke.js"></script>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        // --- JAVASCRIPT IS LARGELY UNCHANGED ---
+        const music = document.getElementById('krishna-music');
+        let musicHasPlayed = false;
+        const cardCreatorHTML = document.getElementById('card-creator-section').innerHTML;
+        const janmashtamiColors = ['#FFD700', '#F0E68C', '#4169E1', '#FF69B4'];
+        const janmashtamiColorsHSL = ['hsl(51, 100%, 50%)', 'hsl(54, 77%, 78%)', 'hsl(225, 73%, 57%)', 'hsl(330, 100%, 71%)'];
+
+        window.onload = function() {
+            setupPage();
+            setupSwingInteraction();
+            animateFireworks();
+            confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 }, colors: janmashtamiColors });
+        };
+
+        function setupPage() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const footer = document.getElementById('card-footer');
+            const recipientMsgDiv = document.getElementById('recipient-message');
+            const creatorSection = document.getElementById('card-creator-section');
+
+            if (urlParams.has('from')) {
+                const senderName = urlParams.get('from');
+                recipientMsgDiv.innerHTML = `<span class="sender-name">${senderName}</span> की तरफ से आपको और आपके परिवार को जन्माष्टमी की हार्दिक शुभकामनाएं!`;
+                recipientMsgDiv.style.display = 'block';
+                footer.innerHTML = ``;
+                creatorSection.innerHTML = `<a href="${window.location.pathname}" class="btn">अपना खुद का एनिमेटेड शुभकामना कार्ड बनाएं</a>`;
+                creatorSection.style.display = 'block';
+                document.getElementById('share-buttons').style.display = 'none';
+            } else {
+                const defaultSender = "Sailor Khushi";
+                footer.innerHTML = `${defaultSender} की तरफ से आपको और आपके परिवार को <br> <span class="user-generated-name">जन्माष्टमी की शुभकामनाएं</span>`;
+                creatorSection.innerHTML = cardCreatorHTML;
+                creatorSection.style.display = 'block';
+                recipientMsgDiv.style.display = 'none';
+                document.getElementById('share-buttons').style.display = 'none';
+            }
+        }
+
+        function generateCard() {
+            const nameInput = document.getElementById('user-name');
+            const name = nameInput.value.trim();
+            if (name === '') { alert('कृपया अपना नाम दर्ज करें!'); return; }
+            document.getElementById('card-footer').innerHTML = `${name} की तरफ से आपको और आपके परिवार को <br> <span class="user-generated-name">जन्माष्टमी की शुभकामनाएं</span>`;
+            document.getElementById('card-creator-section').style.display = 'none';
+            document.getElementById('share-buttons').style.display = 'flex';
+            updateShareLinks(name);
+        }
+
+        function updateShareLinks(name) {
+            const baseUrl = window.location.href.split('?')[0];
+            const shareUrl = `${baseUrl}?from=${encodeURIComponent(name)}`;
+            const message = encodeURIComponent(`*${name}* की तरफ से आपको और आपके परिवार को जन्माष्टमी की यह विशेष शुभकामना! 🦚✨\n\nलिंक पर क्लिक करें:\n${shareUrl}`);
+            document.getElementById('whatsapp-share').href = `https://api.whatsapp.com/send?text=${message}`;
+            document.getElementById('facebook-share').href = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+        }
+
+        function setupSwingInteraction() {
+            const swingContainer = document.getElementById('swing-container');
+            const swing = document.getElementById('swing-itself'); 
+            let isDragging = false, startY = 0, currentAngle = 0;
+            const maxAngle = 45;
+
+            const startDrag = (e) => {
+                if (!musicHasPlayed) { music.play().catch(error => console.log("Music play prevented.")); musicHasPlayed = true; }
+                isDragging = true;
+                swing.style.transition = 'none';
+                startY = e.pageY || e.touches[0].pageY;
+                swingContainer.style.cursor = 'grabbing';
+            };
+            const doDrag = (e) => {
+                if (!isDragging) return;
+                e.preventDefault();
+                const currentY = e.pageY || e.touches[0].pageY;
+                const deltaY = startY - currentY;
+                currentAngle = Math.max(-maxAngle, Math.min(maxAngle, deltaY * 0.4));
+                swing.style.transform = `rotate(${currentAngle}deg)`;
+            };
+            const stopDrag = () => {
+                if (!isDragging) return;
+                isDragging = false;
+                swing.style.transition = 'transform 0.8s ease-out';
+                swing.style.transform = 'rotate(0deg)';
+                swingContainer.style.cursor = 'grab';
+            };
+            swingContainer.addEventListener('mousedown', startDrag);
+            document.addEventListener('mousemove', doDrag);
+            document.addEventListener('mouseup', stopDrag);
+            swingContainer.addEventListener('touchstart', startDrag, { passive: false });
+            document.addEventListener('touchmove', doDrag, { passive: false });
+            document.addEventListener('touchend', stopDrag);
+        }
+
+        const canvas = document.getElementById('effects-canvas'); 
+        const ctx = canvas.getContext('2d'); 
+        canvas.width = window.innerWidth; 
+        canvas.height = window.innerHeight;
+        const fireworks = [], particles = [];
+        
+        class Firework { constructor() { this.x = Math.random() * canvas.width; this.y = canvas.height; this.sx = Math.random() * 3 - 1.5; this.sy = Math.random() * -3 - 3; this.size = Math.random() * 2 + 1; this.color = janmashtamiColorsHSL[Math.floor(Math.random() * janmashtamiColorsHSL.length)]; } update() { this.x += this.sx; this.y += this.sy; this.sy += 0.02; if (this.sy >= 0) { for (let i = 0; i < 30; i++) { particles.push(new Particle(this.x, this.y, this.color)); } fireworks.splice(fireworks.indexOf(this), 1); } } draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); } }
+        class Particle { constructor(x, y, color) { this.x = x; this.y = y; this.sx = Math.random() * 4 - 2; this.sy = Math.random() * 4 - 2; this.size = Math.random() * 2 + 1; this.color = color; this.life = 100; } update() { this.x += this.sx; this.y += this.sy; this.life -= 1; } draw() { ctx.globalAlpha = this.life / 100; ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; } }
+        
+        function animateFireworks() { 
+            ctx.fillStyle = 'rgba(11, 15, 36, 0.1)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height); 
+            if (Math.random() < 0.05) { fireworks.push(new Firework()); } 
+            fireworks.forEach(firework => { firework.update(); firework.draw(); }); 
+            particles.forEach((p, i) => { if (p.life > 0) { p.update(); p.draw(); } else { particles.splice(i, 1); } }); 
+            requestAnimationFrame(animateFireworks); 
+        }
+        
+        window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+    </script>
+</body>
+</html>
